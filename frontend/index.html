@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Task Manager - Login to organize your academic tasks, assignments, and goals efficiently.">
+  <title>Login | Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-badge">
+          <span class="icon">🎓</span>
+          <span>Student Task Manager</span>
+        </div>
+        <h1>Welcome Back</h1>
+        <p>Sign in with your student account to stay on top of your tasks</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Student Email Address</label>
+          <div class="input-container">
+            <span class="input-icon">✉️</span>
+            <input 
+              type="email" 
+              id="email" 
+              class="form-control" 
+              placeholder="e.g. alex@student.edu" 
+              required 
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-container">
+            <span class="input-icon">🔒</span>
+            <input 
+              type="password" 
+              id="password" 
+              class="form-control" 
+              placeholder="Enter your password" 
+              required 
+              autocomplete="current-password"
+            />
+            <button type="button" class="password-toggle" title="Toggle password visibility">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 1rem;">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="demo-credentials">
+        💡 <strong>First time here?</strong> Register a new account below, or sign in if you already created one.
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account yet? <a href="register.html">Register here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

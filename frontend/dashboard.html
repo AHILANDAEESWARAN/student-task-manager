@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Task Manager Dashboard - Manage your study tasks, assignments, and priorities.">
+  <title>Dashboard | Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-info">
+          <h2>Student Task Manager</h2>
+          <span>Academic Study Planner</span>
+        </div>
+      </div>
+
+      <div class="nav-user">
+        <div class="user-profile">
+          <div class="avatar" id="user-avatar">S</div>
+          <div class="user-details">
+            <span class="user-name" id="user-name">Student</span>
+            <span class="user-email" id="user-email">student@example.com</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Sign out of your account">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Greeting & Date Header -->
+    <section class="greeting-section">
+      <div class="greeting-text">
+        <h1>Welcome back, <span id="greeting-user-name" style="color: #a5b4fc;">Student</span> 👋</h1>
+        <p>Here is your daily study and assignment overview</p>
+      </div>
+      <div class="date-badge" id="current-date">
+        📅 Today
+      </div>
+    </section>
+
+    <!-- Statistics Cards -->
+    <section class="stats-grid">
+      <div class="stat-card stat-total">
+        <div class="stat-info">
+          <span>Total Tasks</span>
+          <h3 id="stat-total">0</h3>
+        </div>
+        <div class="stat-icon">📚</div>
+      </div>
+
+      <div class="stat-card stat-completed">
+        <div class="stat-info">
+          <span>Completed</span>
+          <h3 id="stat-completed">0</h3>
+        </div>
+        <div class="stat-icon">✅</div>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-info">
+          <span>Pending</span>
+          <h3 id="stat-pending">0</h3>
+        </div>
+        <div class="stat-icon">⏳</div>
+      </div>
+
+      <div class="stat-card stat-high">
+        <div class="stat-info">
+          <span>High Priority</span>
+          <h3 id="stat-high">0</h3>
+        </div>
+        <div class="stat-icon">🔥</div>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar (Search, Filter, Sort, Add) -->
+    <section class="toolbar">
+      <div class="toolbar-search">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="search-input" 
+          class="form-control" 
+          placeholder="Search tasks by title or notes..." 
+        />
+      </div>
+
+      <div class="toolbar-filters">
+        <select id="filter-status" class="select-filter" title="Filter by Status">
+          <option value="All">Status: All</option>
+          <option value="Pending">Pending Only</option>
+          <option value="Completed">Completed Only</option>
+        </select>
+
+        <select id="filter-priority" class="select-filter" title="Filter by Priority">
+          <option value="All">Priority: All</option>
+          <option value="High">🔥 High</option>
+          <option value="Medium">⚡ Medium</option>
+          <option value="Low">🌱 Low</option>
+        </select>
+
+        <select id="filter-sort" class="select-filter" title="Sort Tasks">
+          <option value="newest">Sort: Newest First</option>
+          <option value="oldest">Sort: Oldest First</option>
+          <option value="dueDate">Sort: Due Date</option>
+        </select>
+
+        <button id="btn-open-add-modal" class="btn-add-task">
+          <span>➕</span> Add Task
+        </button>
+      </div>
+    </section>
+
+    <!-- Tasks Grid Container -->
+    <main id="tasks-container" class="tasks-container">
+      <!-- Tasks dynamically injected by dashboard.js -->
+    </main>
+  </div>
+
+  <!-- Add / Edit Task Modal -->
+  <div id="task-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New Task</h3>
+        <button type="button" id="btn-close-modal" class="btn-close-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+
+        <div class="form-group">
+          <label for="task-title">Task Title *</label>
+          <input 
+            type="text" 
+            id="task-title" 
+            class="form-control" 
+            placeholder="e.g. Complete Calculus Assignment #4" 
+            required 
+            maxlength="200"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="task-description">Description / Notes</label>
+          <textarea 
+            id="task-description" 
+            class="form-control" 
+            rows="3" 
+            placeholder="e.g. Solve problems 12 through 28 on Chapter 5"
+          ></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="task-priority">Priority Level</label>
+            <select id="task-priority" class="form-control">
+              <option value="Low">🌱 Low</option>
+              <option value="Medium" selected>⚡ Medium</option>
+              <option value="High">🔥 High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-due-date">Due Date</label>
+            <input 
+              type="date" 
+              id="task-due-date" 
+              class="form-control" 
+            />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="btn-save-task" class="btn btn-primary" style="width: auto;">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 style="color: #f87171;">Delete Task</h3>
+        <button type="button" id="btn-close-delete-modal" class="btn-close-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">
+        Are you sure you want to delete this task? This action cannot be undone.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
