@@ -2,7 +2,7 @@
  * Student Task Manager - API & Utilities Client Module
  */
 
-const API_BASE_URL = '/api';
+const API_BASE_URL = 'https://student-task-manager-fjft.onrender.com/api';
 
 // Toast Notification Manager
 const showToast = (message, type = 'info') => {
