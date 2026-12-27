@@ -28,13 +28,18 @@
       </a>
 
       <div class="nav-user">
-        <div class="user-profile">
+        <button type="button" id="btn-open-settings" class="user-profile-btn" title="Account settings" aria-label="Open account settings">
           <div class="avatar" id="user-avatar">S</div>
           <div class="user-details">
             <span class="user-name" id="user-name">Student</span>
             <span class="user-email" id="user-email">student@example.com</span>
           </div>
-        </div>
+          <svg class="settings-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
         <button id="logout-btn" class="btn-logout" title="Sign out">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -62,6 +67,43 @@
           <line x1="3" x2="21" y1="10" y2="10"></line>
         </svg>
         <span id="current-date">Today</span>
+      </div>
+    </section>
+
+    <!-- Completion Status Motion Banner & 7-Day Summary -->
+    <section id="progress-panel" class="progress-panel state-empty" aria-label="Completion progress and weekly activity">
+      <div class="progress-main">
+        <div class="progress-header">
+          <div class="progress-status-label">
+            <span class="status-pulse-dot" id="status-pulse-dot" aria-hidden="true"></span>
+            <span class="progress-status-title" id="progress-status-title">Checking workload...</span>
+            <span class="progress-status-sub" id="progress-status-sub"></span>
+          </div>
+          <div class="progress-percent" id="progress-percent">0%</div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="progress-meta">
+          <span id="progress-ratio">0 of 0 tasks completed</span>
+          <div class="progress-legend" aria-hidden="true">
+            <span><i class="legend-dot dot-low"></i> Behind</span>
+            <span><i class="legend-dot dot-mid"></i> Halfway</span>
+            <span><i class="legend-dot dot-high"></i> On track</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="weekly-summary">
+        <div class="weekly-header">
+          <span>Last 7 days</span>
+          <strong id="weekly-total">0 done</strong>
+        </div>
+        <div class="weekly-bars" id="weekly-bars" aria-label="Tasks completed per day over the last 7 days">
+          <!-- Dynamically populated -->
+        </div>
       </div>
     </section>
 
@@ -120,6 +162,28 @@
       </div>
     </section>
 
+    <!-- Upcoming View Tabs -->
+    <nav class="view-tabs" role="tablist" aria-label="Task views">
+      <button type="button" class="view-tab active" role="tab" aria-selected="true" data-view="all">
+        All <span class="tab-count" id="tab-count-all">0</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="overdue">
+        Overdue <span class="tab-count tab-count-danger" id="tab-count-overdue">0</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="today">
+        Today <span class="tab-count" id="tab-count-today">0</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="week">
+        This week <span class="tab-count" id="tab-count-week">0</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="pending">
+        Pending <span class="tab-count" id="tab-count-pending">0</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="completed">
+        Completed <span class="tab-count" id="tab-count-completed">0</span>
+      </button>
+    </nav>
+
     <!-- Toolbar -->
     <section class="toolbar" aria-label="Filter and search tasks">
       <div class="toolbar-search">
@@ -133,15 +197,13 @@
           type="text"
           id="search-input"
           class="form-control"
-          placeholder="Search tasks by title or notes..."
+          placeholder="Search tasks, notes, or subject..."
         />
       </div>
 
       <div class="toolbar-filters">
-        <select id="filter-status" class="select-filter" aria-label="Filter by status">
-          <option value="All">Status: All</option>
-          <option value="Pending">Pending</option>
-          <option value="Completed">Completed</option>
+        <select id="filter-subject" class="select-filter" aria-label="Filter by subject">
+          <option value="All">Subject: All</option>
         </select>
 
         <select id="filter-priority" class="select-filter" aria-label="Filter by priority">
@@ -157,6 +219,23 @@
           <option value="dueDate">Sort: Due date</option>
           <option value="priority">Sort: Priority</option>
         </select>
+
+        <button type="button" id="btn-toggle-select" class="btn-tool" title="Select multiple tasks" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>Select</span>
+        </button>
+
+        <button type="button" id="btn-export-csv" class="btn-tool" title="Export tasks as CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" x2="12" y1="15" y2="3"></line>
+          </svg>
+          <span>Export</span>
+        </button>
 
         <button id="btn-open-add-modal" class="btn-add-task">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -174,9 +253,24 @@
     </main>
   </div>
 
+  <!-- Bulk Action Bar -->
+  <div id="bulk-bar" class="bulk-bar" aria-live="polite">
+    <div class="bulk-bar-info">
+      <button type="button" id="btn-bulk-select-all" class="bulk-link">Select all</button>
+      <span class="bulk-divider" aria-hidden="true"></span>
+      <span id="bulk-count">0 selected</span>
+    </div>
+    <div class="bulk-bar-actions">
+      <button type="button" id="btn-bulk-complete" class="bulk-btn bulk-btn-yellow">Mark done</button>
+      <button type="button" id="btn-bulk-pending" class="bulk-btn">Mark pending</button>
+      <button type="button" id="btn-bulk-delete" class="bulk-btn bulk-btn-danger">Delete</button>
+      <button type="button" id="btn-bulk-cancel" class="bulk-close" aria-label="Exit selection mode">&times;</button>
+    </div>
+  </div>
+
   <!-- Add / Edit Task Modal -->
   <div id="task-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
+    <div class="modal-card modal-card-lg">
       <div class="modal-header">
         <h3 id="modal-title">New task</h3>
         <button type="button" id="btn-close-modal" class="btn-close-modal" aria-label="Close modal">&times;</button>
@@ -197,17 +291,20 @@
           />
         </div>
 
-        <div class="form-group">
-          <label for="task-description">Notes (optional)</label>
-          <textarea
-            id="task-description"
-            class="form-control"
-            rows="3"
-            placeholder="Add details, page numbers, or submission links"
-          ></textarea>
-        </div>
+        <div class="modal-grid-2" style="margin-bottom: 1.15rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="task-subject">Subject / Course (optional)</label>
+            <input
+              type="text"
+              id="task-subject"
+              class="form-control"
+              placeholder="e.g. Calculus II"
+              maxlength="60"
+              list="subject-suggestions"
+            />
+            <datalist id="subject-suggestions"></datalist>
+          </div>
 
-        <div class="modal-grid-2">
           <div class="form-group" style="margin-bottom: 0;">
             <label for="task-priority">Priority</label>
             <select id="task-priority" class="form-control">
@@ -216,15 +313,41 @@
               <option value="High">High</option>
             </select>
           </div>
+        </div>
 
-          <div class="form-group" style="margin-bottom: 0;">
-            <label for="task-due-date">Due date</label>
+        <div class="form-group">
+          <label for="task-due-date">Due date (optional)</label>
+          <input
+            type="date"
+            id="task-due-date"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="task-description">Notes (optional)</label>
+          <textarea
+            id="task-description"
+            class="form-control"
+            rows="2"
+            placeholder="Add details, page numbers, or submission links"
+          ></textarea>
+        </div>
+
+        <!-- Subtasks Builder -->
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="subtask-input">Subtasks / Checklist</label>
+          <div class="subtask-add-row">
             <input
-              type="date"
-              id="task-due-date"
+              type="text"
+              id="subtask-input"
               class="form-control"
+              placeholder="Add a step and press Enter..."
+              maxlength="140"
             />
+            <button type="button" id="btn-add-subtask" class="btn btn-secondary">Add</button>
           </div>
+          <ul id="modal-subtask-list" class="modal-subtask-list"></ul>
         </div>
 
         <div class="modal-actions">
@@ -243,14 +366,65 @@
         <button type="button" id="btn-close-delete-modal" class="btn-close-modal" aria-label="Close modal">&times;</button>
       </div>
 
-      <p style="color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.55;">
+      <p id="delete-modal-message" style="color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.55;">
         Are you sure you want to delete this task? This cannot be undone.
       </p>
 
       <div class="modal-actions">
         <button type="button" id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
-        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete task</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Account Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 id="settings-modal-title">Account settings</h3>
+        <button type="button" id="btn-close-settings" class="btn-close-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-settings-tab="profile">Profile</button>
+        <button type="button" class="modal-tab" data-settings-tab="password">Password</button>
+      </div>
+
+      <!-- Profile Tab -->
+      <form id="profile-form" class="settings-pane active" data-settings-pane="profile">
+        <div class="form-group">
+          <label for="settings-name">Full name</label>
+          <input type="text" id="settings-name" class="form-control" required maxlength="100" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="settings-email">Email address</label>
+          <input type="email" id="settings-email" class="form-control" disabled />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-settings>Cancel</button>
+          <button type="submit" id="btn-save-profile" class="btn btn-primary">Save name</button>
+        </div>
+      </form>
+
+      <!-- Password Tab -->
+      <form id="password-form" class="settings-pane" data-settings-pane="password">
+        <div class="form-group">
+          <label for="settings-current-password">Current password</label>
+          <input type="password" id="settings-current-password" class="form-control" required autocomplete="current-password" />
+        </div>
+        <div class="form-group">
+          <label for="settings-new-password">New password</label>
+          <input type="password" id="settings-new-password" class="form-control" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="settings-confirm-password">Confirm new password</label>
+          <input type="password" id="settings-confirm-password" class="form-control" required minlength="6" autocomplete="new-password" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-settings>Cancel</button>
+          <button type="submit" id="btn-save-password" class="btn btn-primary">Update password</button>
+        </div>
+      </form>
     </div>
   </div>
 

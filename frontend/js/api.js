@@ -141,11 +141,27 @@ const api = {
     return this.request('/auth/me');
   },
 
+  updateProfile(profileData) {
+    return this.request('/auth/profile', {
+      method: 'PUT',
+      body: JSON.stringify(profileData)
+    });
+  },
+
+  changePassword(passwordData) {
+    return this.request('/auth/password', {
+      method: 'PUT',
+      body: JSON.stringify(passwordData)
+    });
+  },
+
   // Task Methods
   getTasks(params = {}) {
     const query = new URLSearchParams();
+    if (params.view && params.view !== 'all') query.append('view', params.view);
     if (params.status && params.status !== 'All') query.append('status', params.status);
     if (params.priority && params.priority !== 'All') query.append('priority', params.priority);
+    if (params.subject && params.subject !== 'All') query.append('subject', params.subject);
     if (params.search) query.append('search', params.search);
     if (params.sortBy) query.append('sortBy', params.sortBy);
 
@@ -179,6 +195,19 @@ const api = {
     return this.request(`/tasks/${id}/status`, {
       method: 'PATCH',
       body: JSON.stringify(status ? { status } : {})
+    });
+  },
+
+  toggleSubtask(taskId, subtaskId) {
+    return this.request(`/tasks/${taskId}/subtasks/${subtaskId}`, {
+      method: 'PATCH'
+    });
+  },
+
+  bulkAction(ids, action) {
+    return this.request('/tasks/bulk', {
+      method: 'POST',
+      body: JSON.stringify({ ids, action })
     });
   },
 

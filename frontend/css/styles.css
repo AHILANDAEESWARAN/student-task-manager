@@ -1404,3 +1404,852 @@ textarea.form-control {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Navbar Profile Trigger (Account Settings)
+   ========================================================================== */
+
+.user-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.55rem 0.3rem 0.35rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.user-profile-btn:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+.settings-chevron {
+  color: var(--ink-muted);
+  margin-left: 0.15rem;
+}
+
+/* ==========================================================================
+   Completion Progress Motion Panel & Weekly Summary
+   ========================================================================== */
+
+.progress-panel {
+  --state-color: #ca8a04;
+  --state-bg: var(--yellow-soft);
+  --state-ring: rgba(245, 197, 24, 0.35);
+
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 1.5rem;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--state-color);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.progress-panel.state-low {
+  --state-color: #dc2626;
+  --state-bg: #fef2f2;
+  --state-ring: rgba(220, 38, 38, 0.32);
+}
+
+.progress-panel.state-mid {
+  --state-color: #ea580c;
+  --state-bg: #fff7ed;
+  --state-ring: rgba(234, 88, 12, 0.32);
+}
+
+.progress-panel.state-high {
+  --state-color: #16a34a;
+  --state-bg: #f0fdf4;
+  --state-ring: rgba(22, 163, 74, 0.28);
+}
+
+.progress-panel.state-empty {
+  --state-color: #d4a80a;
+  --state-bg: var(--yellow-soft);
+  --state-ring: rgba(245, 197, 24, 0.35);
+}
+
+.progress-panel.just-logged-in {
+  animation: panelEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.progress-status-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.status-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--state-color);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 var(--state-ring);
+  animation: statusPulse 2.4s ease-out infinite;
+}
+
+.progress-panel.state-empty .status-pulse-dot {
+  animation: none;
+}
+
+.progress-panel.just-logged-in .status-pulse-dot {
+  animation: statusPulseBurst 1s ease-out 3;
+}
+
+.progress-status-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.progress-status-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--state-color);
+  background-color: var(--state-bg);
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-xs);
+}
+
+.progress-status-sub:empty {
+  display: none;
+}
+
+.progress-percent {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--state-color);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s ease;
+}
+
+.progress-track {
+  width: 100%;
+  height: 11px;
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--state-color);
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: translateX(-100%);
+}
+
+.progress-panel.state-low .progress-fill::after,
+.progress-panel.state-mid .progress-fill::after,
+.progress-panel.just-logged-in .progress-fill::after {
+  animation: barSheen 2.6s ease-in-out infinite;
+}
+
+.progress-panel.state-high .progress-fill::after {
+  animation: barSheenOnce 1.2s ease-out 1;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+}
+
+.progress-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.progress-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.dot-low { background-color: #dc2626; }
+.legend-dot.dot-mid { background-color: #ea580c; }
+.legend-dot.dot-high { background-color: #16a34a; }
+
+/* Weekly 7-Day Mini Chart */
+.weekly-summary {
+  border-left: 1px solid var(--border);
+  padding-left: 1.4rem;
+}
+
+.weekly-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.6rem;
+}
+
+.weekly-header strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+  align-items: end;
+  height: 58px;
+}
+
+.weekly-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.weekly-bar-track {
+  width: 100%;
+  max-width: 18px;
+  height: 38px;
+  background-color: var(--surface-subtle);
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.weekly-bar-fill {
+  width: 100%;
+  height: 0%;
+  background-color: var(--yellow);
+  border-radius: 4px;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.weekly-bar-col.is-today .weekly-bar-fill {
+  background-color: var(--ink);
+}
+
+.weekly-bar-label {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.weekly-bar-col.is-today .weekly-bar-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes statusPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--state-ring);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes statusPulseBurst {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--state-ring);
+  }
+  50% {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 11px transparent;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes barSheen {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(140%); }
+}
+
+@keyframes barSheenOnce {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(140%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-panel,
+  .status-pulse-dot,
+  .progress-fill::after,
+  .progress-fill,
+  .weekly-bar-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Upcoming View Tabs
+   ========================================================================== */
+
+.view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.view-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-bottom: -1px;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.view-tab:hover {
+  color: var(--ink);
+}
+
+.view-tab.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--yellow);
+}
+
+.tab-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.42rem;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-tab.active .tab-count {
+  background-color: var(--yellow-soft);
+  color: var(--yellow-text);
+}
+
+.tab-count-danger.has-items {
+  background-color: var(--red-bg);
+  color: var(--red);
+}
+
+/* Toolbar Secondary Action Buttons (Select, Export) */
+.btn-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+  white-space: nowrap;
+}
+
+.btn-tool:hover {
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+  border-color: #bab6a8;
+}
+
+.btn-tool.active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--yellow);
+}
+
+/* ==========================================================================
+   Subject Tag, Subtasks & Selection Mode on Cards
+   ========================================================================== */
+
+.subject-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.73rem;
+  font-weight: 600;
+  background-color: var(--surface-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-card.is-selectable {
+  cursor: pointer;
+}
+
+.task-card.is-selected {
+  background-color: var(--yellow-soft);
+  border-color: var(--yellow-border);
+  box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.35);
+}
+
+.select-indicator {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.75px solid #aba79a;
+  background-color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.task-card.is-selected .select-indicator {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--yellow);
+}
+
+/* Subtasks on Task Card */
+.card-subtasks {
+  margin: 0.25rem 0 0.9rem 1.85rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+}
+
+.card-subtask-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-progress-track {
+  flex: 1;
+  height: 5px;
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background-color: var(--yellow);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.mini-progress-fill.done {
+  background-color: var(--green-dot);
+}
+
+.card-subtask-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.card-subtask-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.subtask-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #aba79a;
+  border-radius: 3px;
+  background-color: var(--surface);
+  cursor: pointer;
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.subtask-checkbox:checked {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.subtask-checkbox:checked::before {
+  content: '';
+  width: 7px;
+  height: 4px;
+  border-left: 1.7px solid var(--yellow);
+  border-bottom: 1.7px solid var(--yellow);
+  transform: rotate(-45deg) translate(0.5px, -0.5px);
+}
+
+.card-subtask-item.done span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.btn-subtask-more {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   Task Modal Subtask Builder & Settings Modal Tabs
+   ========================================================================== */
+
+.modal-card-lg {
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.subtask-add-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.subtask-add-row .btn {
+  padding: 0.65rem 1rem;
+  flex-shrink: 0;
+}
+
+.modal-subtask-list {
+  list-style: none;
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.modal-subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.6rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.87rem;
+}
+
+.modal-subtask-item span {
+  flex: 1;
+  word-break: break-word;
+}
+
+.modal-subtask-item.done span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.btn-remove-subtask {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  border-radius: var(--radius-xs);
+}
+
+.btn-remove-subtask:hover {
+  color: var(--red);
+  background-color: var(--red-bg);
+}
+
+/* Settings Modal Tabs */
+.modal-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.modal-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.modal-tab.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--yellow);
+}
+
+.settings-pane {
+  display: none;
+}
+
+.settings-pane.active {
+  display: block;
+}
+
+/* ==========================================================================
+   Floating Bulk Action Bar
+   ========================================================================== */
+
+.bulk-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, 120%);
+  opacity: 0;
+  pointer-events: none;
+  background-color: var(--ink);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem 0.65rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 12px 32px rgba(23, 23, 20, 0.28);
+  z-index: 900;
+  max-width: calc(100vw - 2rem);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.bulk-bar.active {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bulk-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bulk-link {
+  background: none;
+  border: none;
+  color: var(--yellow);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bulk-divider {
+  width: 1px;
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.bulk-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bulk-btn {
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--ease);
+}
+
+.bulk-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.bulk-btn-yellow {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.bulk-btn-yellow:hover {
+  background-color: var(--yellow-hover);
+}
+
+.bulk-btn-danger {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.bulk-btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+.bulk-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.1rem 0.35rem;
+}
+
+.bulk-close:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive Adjustments for New Sections
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .progress-panel {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .weekly-summary {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .user-details {
+    display: none;
+  }
+
+  .bulk-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.8rem 0.9rem;
+    width: calc(100vw - 1.5rem);
+    bottom: 1rem;
+  }
+
+  .bulk-bar-info {
+    justify-content: space-between;
+  }
+
+  .bulk-bar-actions {
+    flex-wrap: wrap;
+  }
+
+  .bulk-btn {
+    flex: 1;
+    text-align: center;
+  }
+}

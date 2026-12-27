@@ -53,6 +53,9 @@ async function runTests() {
     assert(User.schema.path('password') !== undefined, 'User schema defines required "password" field (select: false)');
     assert(Task.schema.path('userId') !== undefined, 'Task schema defines "userId" foreign relation (ref: "User")');
     assert(Task.schema.path('title') !== undefined, 'Task schema defines required "title" field');
+    assert(Task.schema.path('subject') !== undefined, 'Task schema defines "subject" field');
+    assert(Task.schema.path('subtasks') !== undefined, 'Task schema defines "subtasks" array');
+    assert(Task.schema.path('completedAt') !== undefined, 'Task schema defines "completedAt" timestamp');
     assert(Task.schema.path('priority') !== undefined, 'Task schema defines "priority" enum [Low, Medium, High]');
     assert(Task.schema.path('status') !== undefined, 'Task schema defines "status" enum [Pending, Completed]');
 

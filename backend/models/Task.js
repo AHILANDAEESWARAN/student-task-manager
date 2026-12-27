@@ -1,5 +1,21 @@
 const mongoose = require('mongoose');
 
+const subtaskSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: [true, 'Subtask title is required'],
+      trim: true,
+      maxlength: [140, 'Subtask cannot exceed 140 characters']
+    },
+    completed: {
+      type: Boolean,
+      default: false
+    }
+  },
+  { _id: true }
+);
+
 const taskSchema = new mongoose.Schema(
   {
     userId: {
@@ -16,6 +32,12 @@ const taskSchema = new mongoose.Schema(
     description: {
       type: String,
       trim: true,
+      default: ''
+    },
+    subject: {
+      type: String,
+      trim: true,
+      maxlength: [60, 'Subject cannot exceed 60 characters'],
       default: ''
     },
     priority: {
@@ -38,6 +60,14 @@ const taskSchema = new mongoose.Schema(
       type: Date,
       default: null
     },
+    subtasks: {
+      type: [subtaskSchema],
+      default: []
+    },
+    completedAt: {
+      type: Date,
+      default: null
+    },
     createdAt: {
       type: Date,
       default: Date.now
@@ -49,7 +79,8 @@ const taskSchema = new mongoose.Schema(
   }
 );
 
-// Index to optimize user-specific task queries and ordering
+// Indexes to optimize user-specific task queries and ordering
 taskSchema.index({ userId: 1, createdAt: -1 });
+taskSchema.index({ userId: 1, subject: 1 });
 
 module.exports = mongoose.model('Task', taskSchema);

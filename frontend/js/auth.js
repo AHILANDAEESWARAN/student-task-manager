@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const data = await api.login({ email, password });
         api.setAuth(data.token, data.user);
+        sessionStorage.setItem('stm_just_logged_in', '1');
         showToast(`Signed in as ${data.user.name}.`, 'success');
 
         setTimeout(() => {
@@ -108,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const data = await api.register({ name, email, password });
         api.setAuth(data.token, data.user);
+        sessionStorage.setItem('stm_just_logged_in', '1');
         showToast('Account created. Opening dashboard...', 'success');
 
         setTimeout(() => {
