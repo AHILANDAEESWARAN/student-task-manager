@@ -35,14 +35,21 @@ const getTasks = async (req, res, next) => {
     let sortOptions = { createdAt: -1 }; // Default: newest first
     if (sortBy === 'dueDate') {
       sortOptions = { dueDate: 1, createdAt: -1 };
-    } else if (sortBy === 'priority') {
-      // In JS/Mongoose, custom priority sort or standard field sort
-      sortOptions = { priority: 1, createdAt: -1 };
     } else if (sortBy === 'oldest') {
       sortOptions = { createdAt: 1 };
     }
 
     const tasks = await Task.find(query).sort(sortOptions);
+
+    // Sort by severity (High -> Medium -> Low) rather than alphabetically
+    if (sortBy === 'priority') {
+      const priorityRank = { High: 0, Medium: 1, Low: 2 };
+      tasks.sort((a, b) => {
+        const rankDiff = (priorityRank[a.priority] ?? 3) - (priorityRank[b.priority] ?? 3);
+        if (rankDiff !== 0) return rankDiff;
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+    }
 
     res.status(200).json({
       success: true,

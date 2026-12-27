@@ -3,99 +3,177 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Student Task Manager - Create a new student account to manage courses, homework, and priorities.">
-  <title>Create Account | Student Task Manager</title>
+  <meta name="description" content="Student Task Manager — Create an account to organize your courses, assignments, and deadlines.">
+  <title>Create account — Student Task Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
-  <div class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-header">
-        <div class="brand-badge">
-          <span class="icon">🚀</span>
-          <span>Get Started</span>
-        </div>
-        <h1>Create Student Account</h1>
-        <p>Start organizing your assignments, exams, and projects</p>
+  <div class="auth-page">
+    <aside class="auth-brand-panel" aria-label="About Student Task Manager">
+      <div class="auth-brand-top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span>Taskbook</span>
       </div>
 
-      <form id="register-form" novalidate>
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <div class="input-container">
-            <span class="input-icon">👤</span>
-            <input 
-              type="text" 
-              id="name" 
-              class="form-control" 
-              placeholder="e.g. Alex Johnson" 
-              required 
-              autocomplete="name"
-            />
+      <div class="auth-brand-copy">
+        <h2>Less missed deadlines, <mark>more calm</mark>.</h2>
+        <p>Create your account to organize coursework by priority, search your notes instantly, and see what needs attention today.</p>
+
+        <div class="auth-preview-list" aria-hidden="true">
+          <div class="auth-preview-item">
+            <span class="preview-check done">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="auth-preview-text done">Submit Seminar Slides</span>
+            <span class="auth-preview-meta">Done</span>
+          </div>
+          <div class="auth-preview-item">
+            <span class="preview-check"></span>
+            <span class="auth-preview-text">Revise Linear Algebra Notes</span>
+            <span class="auth-preview-meta">High</span>
+          </div>
+          <div class="auth-preview-item">
+            <span class="preview-check"></span>
+            <span class="auth-preview-text">Group Project Check-in</span>
+            <span class="auth-preview-meta">Fri</span>
           </div>
         </div>
-
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <div class="input-container">
-            <span class="input-icon">✉️</span>
-            <input 
-              type="email" 
-              id="email" 
-              class="form-control" 
-              placeholder="e.g. alex@student.edu" 
-              required 
-              autocomplete="email"
-            />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="password">Password (min. 6 characters)</label>
-          <div class="input-container">
-            <span class="input-icon">🔒</span>
-            <input 
-              type="password" 
-              id="password" 
-              class="form-control" 
-              placeholder="Create a strong password" 
-              required 
-              minlength="6"
-              autocomplete="new-password"
-            />
-            <button type="button" class="password-toggle" title="Toggle password visibility">👁️</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="confirmPassword">Confirm Password</label>
-          <div class="input-container">
-            <span class="input-icon">🔒</span>
-            <input 
-              type="password" 
-              id="confirmPassword" 
-              class="form-control" 
-              placeholder="Re-enter your password" 
-              required 
-              autocomplete="new-password"
-            />
-            <button type="button" class="password-toggle" title="Toggle password visibility">👁️</button>
-          </div>
-        </div>
-
-        <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 1rem;">
-          Register Account
-        </button>
-      </form>
-
-      <div class="auth-footer">
-        Already have an account? <a href="index.html">Sign in here</a>
       </div>
-    </div>
+
+      <div class="auth-brand-footer">
+        Student Task Manager · Simple academic tracking
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>Taskbook</span>
+        </div>
+
+        <div class="auth-header">
+          <h1>Create account</h1>
+          <p>Get started with your personal student planner.</p>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <div class="input-container">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="name"
+                class="form-control"
+                placeholder="Alex Johnson"
+                required
+                autocomplete="name"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <div class="input-container">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                placeholder="you@university.edu"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-container">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                class="form-control has-toggle"
+                placeholder="At least 6 characters"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+              <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-container">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="confirmPassword"
+                class="form-control has-toggle"
+                placeholder="Re-enter your password"
+                required
+                autocomplete="new-password"
+              />
+              <button type="button" class="password-toggle" aria-label="Show password" title="Show password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary" style="margin-top: 0.5rem;">
+            Create account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="index.html">Sign in</a>
+        </div>
+      </div>
+    </main>
   </div>
 
   <script src="js/api.js"></script>

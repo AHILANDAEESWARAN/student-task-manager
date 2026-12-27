@@ -2,9 +2,19 @@
  * Student Task Manager - API & Utilities Client Module
  */
 
-const API_BASE_URL = 'https://student-task-manager-fjft.onrender.com/api';
+const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_BASE_URL = isLocalHost
+  ? '/api'
+  : 'https://student-task-manager-fjft.onrender.com/api';
 
-// Toast Notification Manager
+// Toast Notification Manager (safe text rendering, crisp SVG icons)
+const TOAST_ICONS = {
+  success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+  error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="15" x2="9" y1="9" y2="15"></line><line x1="9" x2="15" y1="9" y2="15"></line></svg>',
+  warning: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>',
+  info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>'
+};
+
 const showToast = (message, type = 'info') => {
   let container = document.querySelector('.toast-container');
   if (!container) {
@@ -13,31 +23,35 @@ const showToast = (message, type = 'info') => {
     document.body.appendChild(container);
   }
 
-  const icons = {
-    success: '✅',
-    error: '❌',
-    warning: '⚠️',
-    info: 'ℹ️'
-  };
-
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  toast.innerHTML = `
-    <span class="toast-icon">${icons[type] || 'ℹ️'}</span>
-    <div class="toast-content">${message}</div>
-    <button class="toast-close" aria-label="Close">&times;</button>
-  `;
+  toast.setAttribute('role', 'status');
 
-  toast.querySelector('.toast-close').addEventListener('click', () => {
-    toast.remove();
-  });
+  const iconEl = document.createElement('span');
+  iconEl.className = 'toast-icon';
+  iconEl.setAttribute('aria-hidden', 'true');
+  iconEl.innerHTML = TOAST_ICONS[type] || TOAST_ICONS.info;
 
+  const contentEl = document.createElement('div');
+  contentEl.className = 'toast-content';
+  contentEl.textContent = String(message);
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'toast-close';
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', 'Close notification');
+  closeBtn.textContent = '×';
+  closeBtn.addEventListener('click', () => toast.remove());
+
+  toast.appendChild(iconEl);
+  toast.appendChild(contentEl);
+  toast.appendChild(closeBtn);
   container.appendChild(toast);
 
   setTimeout(() => {
     toast.style.opacity = '0';
-    toast.style.transform = 'translateX(50px)';
-    setTimeout(() => toast.remove(), 300);
+    toast.style.transform = 'translateY(8px)';
+    setTimeout(() => toast.remove(), 220);
   }, 4000);
 };
 
@@ -94,7 +108,7 @@ const api = {
         // Auto-handle expired or invalid token
         if (response.status === 401 && !endpoint.startsWith('/auth/login') && !endpoint.startsWith('/auth/register')) {
           this.clearAuth();
-          showToast('Session expired. Redirecting to login...', 'warning');
+          showToast('Session expired. Redirecting to sign in...', 'warning');
           setTimeout(() => {
             window.location.href = 'index.html';
           }, 1200);
@@ -199,12 +213,12 @@ const getDueStatus = (dateStr) => {
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
   if (diffDays < 0) {
-    return { text: `Overdue by ${Math.abs(diffDays)}d`, className: 'overdue' };
+    return { text: `Overdue ${Math.abs(diffDays)}d`, className: 'overdue' };
   } else if (diffDays === 0) {
-    return { text: 'Due Today', className: 'due-today' };
+    return { text: 'Due today', className: 'due-today' };
   } else if (diffDays === 1) {
-    return { text: 'Due Tomorrow', className: '' };
+    return { text: 'Tomorrow', className: '' };
   } else {
-    return { text: `Due in ${diffDays}d`, className: '' };
+    return { text: `In ${diffDays}d`, className: '' };
   }
 };

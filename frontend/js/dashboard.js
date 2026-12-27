@@ -2,6 +2,15 @@
  * Student Task Manager - Dashboard Application Logic
  */
 
+const ICONS = {
+  calendar: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>',
+  edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>',
+  trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>',
+  search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>',
+  clipboard: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>',
+  alert: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>'
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Guard check: Ensure user is logged in
   if (!api.isAuthenticated()) {
@@ -16,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // DOM Elements
   const userNameEl = document.getElementById('user-name');
+  const userGreetingPrefixEl = document.getElementById('greeting-prefix');
   const userGreetingNameEl = document.getElementById('greeting-user-name');
   const userEmailEl = document.getElementById('user-email');
   const userAvatarEl = document.getElementById('user-avatar');
@@ -56,19 +66,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnConfirmDelete = document.getElementById('btn-confirm-delete');
   let deletingTaskId = null;
 
+  // Helper to escape HTML characters
+  const escapeHtml = (str) => {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  };
+
   // 2. Initialize User Header & Date
   const initUserHeader = () => {
     const user = api.getUser();
     if (user) {
       const name = user.name || 'Student';
+      const firstName = name.trim().split(/\s+/)[0];
       userNameEl.textContent = name;
-      userGreetingNameEl.textContent = name;
+      userGreetingNameEl.textContent = firstName;
       userEmailEl.textContent = user.email || '';
       userAvatarEl.textContent = name.charAt(0).toUpperCase();
     }
 
+    if (userGreetingPrefixEl) {
+      const hour = new Date().getHours();
+      if (hour < 12) userGreetingPrefixEl.textContent = 'Good morning';
+      else if (hour < 17) userGreetingPrefixEl.textContent = 'Good afternoon';
+      else userGreetingPrefixEl.textContent = 'Good evening';
+    }
+
     if (currentDateEl) {
-      const options = { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' };
+      const options = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
       currentDateEl.textContent = new Date().toLocaleDateString('en-US', options);
     }
   };
@@ -91,9 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Fetch & Render Tasks
   const loadTasks = async () => {
     tasksContainer.innerHTML = `
-      <div class="empty-state" style="grid-column: 1 / -1; padding: 3rem 1rem;">
-        <span class="spinner" style="width: 32px; height: 32px; border-width: 3px; border-color: rgba(99,102,241,0.2); border-top-color: var(--primary);"></span>
-        <p style="margin-top: 1rem; color: var(--text-secondary);">Loading your tasks...</p>
+      <div class="empty-state" style="border-style: solid; padding: 3rem 1.5rem;">
+        <span class="spinner spinner-lg"></span>
+        <p style="margin-top: 0.9rem; margin-bottom: 0; color: var(--ink-secondary);">Loading tasks...</p>
       </div>
     `;
 
@@ -111,25 +140,27 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
       tasksContainer.innerHTML = `
         <div class="empty-state">
-          <div class="empty-icon">⚠️</div>
-          <h3>Failed to load tasks</h3>
-          <p>${error.message}</p>
-          <button class="btn btn-secondary" onclick="window.location.reload()">Retry</button>
+          <div class="empty-icon">${ICONS.alert}</div>
+          <h3>Could not load tasks</h3>
+          <p>${escapeHtml(error.message)}</p>
+          <button type="button" class="btn btn-secondary" id="btn-retry-tasks">Try again</button>
         </div>
       `;
+      const retryBtn = document.getElementById('btn-retry-tasks');
+      if (retryBtn) retryBtn.addEventListener('click', loadTasks);
     }
   };
 
   // 5. Render Tasks List into DOM
   const renderTasksList = (tasks) => {
     if (!tasks || tasks.length === 0) {
-      const isFiltered = searchInput.value || filterStatus.value !== 'All' || filterPriority.value !== 'All';
+      const isFiltered = searchInput.value.trim() || filterStatus.value !== 'All' || filterPriority.value !== 'All';
       tasksContainer.innerHTML = `
         <div class="empty-state">
-          <div class="empty-icon">${isFiltered ? '🔍' : '📝'}</div>
-          <h3>${isFiltered ? 'No matching tasks found' : 'No tasks yet'}</h3>
-          <p>${isFiltered ? 'Try clearing your filters or search query.' : 'Get started by creating your first task using the "+ Add Task" button above!'}</p>
-          ${isFiltered ? '<button id="btn-clear-filters" class="btn btn-secondary">Clear Filters</button>' : '<button id="btn-empty-add" class="btn btn-primary">+ Create New Task</button>'}
+          <div class="empty-icon">${isFiltered ? ICONS.search : ICONS.clipboard}</div>
+          <h3>${isFiltered ? 'No matching tasks' : 'No tasks yet'}</h3>
+          <p>${isFiltered ? 'Try adjusting your search or clearing the active filters.' : 'Add your first assignment, reading, or exam reminder to get started.'}</p>
+          ${isFiltered ? '<button type="button" id="btn-clear-filters" class="btn btn-secondary">Clear filters</button>' : '<button type="button" id="btn-empty-add" class="btn btn-primary">New task</button>'}
         </div>
       `;
 
@@ -152,24 +183,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tasksContainer.innerHTML = tasks.map((task) => {
       const isCompleted = task.status === 'Completed';
-      const priorityClass = `priority-${task.priority.toLowerCase()}`;
-      const statusClass = `status-${task.status.toLowerCase()}`;
-      const badgeClass = `badge-${task.priority.toLowerCase()}`;
+      const priority = task.priority || 'Medium';
+      const priorityClass = `priority-${priority.toLowerCase()}`;
+      const statusClass = `status-${(task.status || 'Pending').toLowerCase()}`;
+      const badgeClass = `badge-${priority.toLowerCase()}`;
 
-      const dueInfo = task.dueDate ? getDueStatus(task.dueDate) : null;
+      const dueInfo = task.dueDate && !isCompleted ? getDueStatus(task.dueDate) : { text: '', className: '' };
       const formattedDate = task.dueDate ? formatDate(task.dueDate) : null;
 
       return `
-        <div class="task-card ${statusClass} ${priorityClass}" data-id="${task._id}">
+        <article class="task-card ${statusClass} ${priorityClass}" data-id="${task._id}">
           <div>
             <div class="task-card-header">
               <div class="task-title-group">
-                <input 
-                  type="checkbox" 
-                  class="task-checkbox" 
-                  ${isCompleted ? 'checked' : ''} 
+                <input
+                  type="checkbox"
+                  class="task-checkbox"
+                  ${isCompleted ? 'checked' : ''}
                   data-id="${task._id}"
-                  title="Mark as ${isCompleted ? 'Pending' : 'Completed'}"
+                  aria-label="Mark ${escapeHtml(task.title)} as ${isCompleted ? 'pending' : 'completed'}"
                 />
                 <h3 class="task-title">${escapeHtml(task.title)}</h3>
               </div>
@@ -179,46 +211,34 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="task-meta">
-            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <span class="badge ${badgeClass}">${task.priority} Priority</span>
+            <div class="task-meta-left">
+              <span class="badge ${badgeClass}">${escapeHtml(priority)}</span>
               ${formattedDate ? `
                 <span class="due-date ${dueInfo.className}">
-                  📅 ${formattedDate} ${dueInfo.text ? `(${dueInfo.text})` : ''}
+                  ${ICONS.calendar}
+                  <span>${escapeHtml(formattedDate)}${dueInfo.text ? ` · ${escapeHtml(dueInfo.text)}` : ''}</span>
                 </span>
               ` : ''}
             </div>
 
             <div class="task-actions">
-              <button class="btn-icon btn-edit" data-id="${task._id}" title="Edit Task">
-                ✏️
+              <button type="button" class="btn-icon btn-edit" data-id="${task._id}" title="Edit task" aria-label="Edit task">
+                ${ICONS.edit}
               </button>
-              <button class="btn-icon delete btn-delete" data-id="${task._id}" title="Delete Task">
-                🗑️
+              <button type="button" class="btn-icon delete btn-delete" data-id="${task._id}" title="Delete task" aria-label="Delete task">
+                ${ICONS.trash}
               </button>
             </div>
           </div>
-        </div>
+        </article>
       `;
     }).join('');
 
-    // Attach Event Listeners to rendered cards
     attachTaskCardEvents();
-  };
-
-  // Helper to escape HTML characters
-  const escapeHtml = (str) => {
-    if (!str) return '';
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
   };
 
   // 6. Attach Card Interactions (Status Checkbox, Edit, Delete)
   const attachTaskCardEvents = () => {
-    // Checkbox status toggle
     document.querySelectorAll('.task-checkbox').forEach((checkbox) => {
       checkbox.addEventListener('change', async (e) => {
         const taskId = e.target.getAttribute('data-id');
@@ -227,29 +247,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
           await api.toggleTaskStatus(taskId, newStatus);
-          showToast(`Task marked as ${newStatus}`, 'success');
+          showToast(`Marked as ${newStatus.toLowerCase()}.`, 'success');
           loadStats();
           loadTasks();
         } catch (error) {
           showToast(error.message, 'error');
-          e.target.checked = !isChecked; // Revert
+          e.target.checked = !isChecked;
         }
       });
     });
 
-    // Edit button
     document.querySelectorAll('.btn-edit').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const taskId = btn.getAttribute('data-id');
-        openEditModal(taskId);
+      btn.addEventListener('click', () => {
+        openEditModal(btn.getAttribute('data-id'));
       });
     });
 
-    // Delete button
     document.querySelectorAll('.btn-delete').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const taskId = btn.getAttribute('data-id');
-        openDeleteModal(taskId);
+      btn.addEventListener('click', () => {
+        openDeleteModal(btn.getAttribute('data-id'));
       });
     });
   };
@@ -257,12 +273,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Modal Handlers
   const openAddModal = () => {
     editingTaskId = null;
-    modalTitle.textContent = 'Add New Task';
+    modalTitle.textContent = 'New task';
     taskForm.reset();
     inputTaskId.value = '';
     inputPriority.value = 'Medium';
     taskModal.classList.add('active');
-    setTimeout(() => inputTitle.focus(), 100);
+    setTimeout(() => inputTitle.focus(), 60);
   };
 
   const openEditModal = (taskId) => {
@@ -270,23 +286,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!task) return;
 
     editingTaskId = taskId;
-    modalTitle.textContent = 'Edit Task';
+    modalTitle.textContent = 'Edit task';
     inputTaskId.value = task._id;
     inputTitle.value = task.title;
     inputDescription.value = task.description || '';
     inputPriority.value = task.priority || 'Medium';
 
     if (task.dueDate) {
-      // Format to YYYY-MM-DD for date input
       const d = new Date(task.dueDate);
-      const formatted = d.toISOString().split('T')[0];
-      inputDueDate.value = formatted;
+      inputDueDate.value = d.toISOString().split('T')[0];
     } else {
       inputDueDate.value = '';
     }
 
     taskModal.classList.add('active');
-    setTimeout(() => inputTitle.focus(), 100);
+    setTimeout(() => inputTitle.focus(), 60);
   };
 
   const closeModal = () => {
@@ -305,16 +319,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const dueDate = inputDueDate.value || null;
 
     if (!title) {
-      showToast('Please enter a task title', 'warning');
+      showToast('Please enter a task title.', 'warning');
       return;
     }
 
-    const payload = {
-      title,
-      description,
-      priority,
-      dueDate
-    };
+    const payload = { title, description, priority, dueDate };
 
     const originalText = btnSaveTask.innerHTML;
     btnSaveTask.disabled = true;
@@ -323,10 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       if (editingTaskId) {
         await api.updateTask(editingTaskId, payload);
-        showToast('Task updated successfully!', 'success');
+        showToast('Task updated.', 'success');
       } else {
         await api.createTask(payload);
-        showToast('Task created successfully!', 'success');
+        showToast('Task added.', 'success');
       }
 
       closeModal();
@@ -359,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       await api.deleteTask(deletingTaskId);
-      showToast('Task deleted successfully', 'success');
+      showToast('Task deleted.', 'success');
       closeDeleteModal();
       loadStats();
       loadTasks();
@@ -367,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast(error.message, 'error');
     } finally {
       btnConfirmDelete.disabled = false;
-      btnConfirmDelete.innerHTML = 'Delete Task';
+      btnConfirmDelete.innerHTML = 'Delete task';
     }
   });
 
@@ -377,7 +386,6 @@ document.addEventListener('DOMContentLoaded', () => {
   btnCloseDeleteModal.addEventListener('click', closeDeleteModal);
   btnCancelDelete.addEventListener('click', closeDeleteModal);
 
-  // Close modals on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
@@ -385,7 +393,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Close modals on clicking outside
   taskModal.addEventListener('click', (e) => {
     if (e.target === taskModal) closeModal();
   });
@@ -399,9 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   searchInput.addEventListener('input', () => {
     clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      loadTasks();
-    }, 300);
+    searchTimeout = setTimeout(loadTasks, 300);
   });
 
   filterStatus.addEventListener('change', loadTasks);
@@ -411,10 +416,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. Logout handler
   logoutBtn.addEventListener('click', () => {
     api.clearAuth();
-    showToast('Logged out successfully', 'info');
+    showToast('Signed out.', 'info');
     setTimeout(() => {
       window.location.href = 'index.html';
-    }, 500);
+    }, 400);
   });
 
   // Initial Load

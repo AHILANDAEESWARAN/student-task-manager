@@ -8,7 +8,7 @@ const checkUrl = (path, method = 'GET', body = null, headers = {}) => {
   return new Promise((resolve, reject) => {
     const options = {
       hostname: 'localhost',
-      port: 5000,
+      port: Number(process.env.PORT) || 5000,
       path,
       method,
       headers: {

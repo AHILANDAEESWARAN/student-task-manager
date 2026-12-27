@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Student Task Manager Dashboard - Manage your study tasks, assignments, and priorities.">
-  <title>Dashboard | Student Task Manager</title>
+  <meta name="description" content="Student Task Manager Dashboard — Track your study tasks, assignments, and priorities.">
+  <title>Dashboard — Student Task Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <div class="app-container">
-    <!-- Navigation Bar -->
-    <header class="navbar">
-      <div class="nav-brand">
-        <div class="brand-icon">🎓</div>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="nav-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
         <div class="brand-info">
-          <h2>Student Task Manager</h2>
-          <span>Academic Study Planner</span>
+          <h2>Taskbook</h2>
+          <span>Student Task Manager</span>
         </div>
-      </div>
+      </a>
 
       <div class="nav-user">
         <div class="user-profile">
@@ -31,31 +35,50 @@
             <span class="user-email" id="user-email">student@example.com</span>
           </div>
         </div>
-        <button id="logout-btn" class="btn-logout" title="Sign out of your account">
-          <span>🚪</span> Logout
+        <button id="logout-btn" class="btn-logout" title="Sign out">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" x2="9" y1="12" y2="12"></line>
+          </svg>
+          <span>Sign out</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Greeting & Date Header -->
+  <div class="app-container">
+    <!-- Page Header -->
     <section class="greeting-section">
       <div class="greeting-text">
-        <h1>Welcome back, <span id="greeting-user-name" style="color: #a5b4fc;">Student</span> 👋</h1>
-        <p>Here is your daily study and assignment overview</p>
+        <h1><span id="greeting-prefix">Welcome back</span>, <span id="greeting-user-name" class="accent-underline">Student</span></h1>
+        <p>Here is what is on your plate across classes and deadlines.</p>
       </div>
-      <div class="date-badge" id="current-date">
-        📅 Today
+      <div class="date-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+          <line x1="16" x2="16" y1="2" y2="6"></line>
+          <line x1="8" x2="8" y1="2" y2="6"></line>
+          <line x1="3" x2="21" y1="10" y2="10"></line>
+        </svg>
+        <span id="current-date">Today</span>
       </div>
     </section>
 
-    <!-- Statistics Cards -->
-    <section class="stats-grid">
+    <!-- Statistics Strip -->
+    <section class="stats-grid" aria-label="Task summary">
       <div class="stat-card stat-total">
         <div class="stat-info">
-          <span>Total Tasks</span>
+          <span>Total tasks</span>
           <h3 id="stat-total">0</h3>
         </div>
-        <div class="stat-icon">📚</div>
+        <div class="stat-indicator" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+            <path d="M8 10h8"></path>
+            <path d="M8 14h5"></path>
+          </svg>
+        </div>
       </div>
 
       <div class="stat-card stat-completed">
@@ -63,7 +86,11 @@
           <span>Completed</span>
           <h3 id="stat-completed">0</h3>
         </div>
-        <div class="stat-icon">✅</div>
+        <div class="stat-indicator" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
       </div>
 
       <div class="stat-card stat-pending">
@@ -71,143 +98,162 @@
           <span>Pending</span>
           <h3 id="stat-pending">0</h3>
         </div>
-        <div class="stat-icon">⏳</div>
+        <div class="stat-indicator" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+        </div>
       </div>
 
       <div class="stat-card stat-high">
         <div class="stat-info">
-          <span>High Priority</span>
+          <span>High priority</span>
           <h3 id="stat-high">0</h3>
         </div>
-        <div class="stat-icon">🔥</div>
+        <div class="stat-indicator" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="4" x2="4" y1="22" y2="15"></line>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- Controls Toolbar (Search, Filter, Sort, Add) -->
-    <section class="toolbar">
+    <!-- Toolbar -->
+    <section class="toolbar" aria-label="Filter and search tasks">
       <div class="toolbar-search">
-        <span class="search-icon">🔍</span>
-        <input 
-          type="text" 
-          id="search-input" 
-          class="form-control" 
-          placeholder="Search tasks by title or notes..." 
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="search-input"
+          class="form-control"
+          placeholder="Search tasks by title or notes..."
         />
       </div>
 
       <div class="toolbar-filters">
-        <select id="filter-status" class="select-filter" title="Filter by Status">
+        <select id="filter-status" class="select-filter" aria-label="Filter by status">
           <option value="All">Status: All</option>
-          <option value="Pending">Pending Only</option>
-          <option value="Completed">Completed Only</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
         </select>
 
-        <select id="filter-priority" class="select-filter" title="Filter by Priority">
+        <select id="filter-priority" class="select-filter" aria-label="Filter by priority">
           <option value="All">Priority: All</option>
-          <option value="High">🔥 High</option>
-          <option value="Medium">⚡ Medium</option>
-          <option value="Low">🌱 Low</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
         </select>
 
-        <select id="filter-sort" class="select-filter" title="Sort Tasks">
-          <option value="newest">Sort: Newest First</option>
-          <option value="oldest">Sort: Oldest First</option>
-          <option value="dueDate">Sort: Due Date</option>
+        <select id="filter-sort" class="select-filter" aria-label="Sort tasks">
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="dueDate">Sort: Due date</option>
+          <option value="priority">Sort: Priority</option>
         </select>
 
         <button id="btn-open-add-modal" class="btn-add-task">
-          <span>➕</span> Add Task
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" x2="12" y1="5" y2="19"></line>
+            <line x1="5" x2="19" y1="12" y2="12"></line>
+          </svg>
+          <span>New task</span>
         </button>
       </div>
     </section>
 
-    <!-- Tasks Grid Container -->
+    <!-- Tasks Grid -->
     <main id="tasks-container" class="tasks-container">
-      <!-- Tasks dynamically injected by dashboard.js -->
+      <!-- Dynamically populated by dashboard.js -->
     </main>
   </div>
 
   <!-- Add / Edit Task Modal -->
-  <div id="task-modal" class="modal-backdrop">
+  <div id="task-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modal-title">Add New Task</h3>
-        <button type="button" id="btn-close-modal" class="btn-close-modal" aria-label="Close">&times;</button>
+        <h3 id="modal-title">New task</h3>
+        <button type="button" id="btn-close-modal" class="btn-close-modal" aria-label="Close modal">&times;</button>
       </div>
 
       <form id="task-form">
         <input type="hidden" id="task-id" />
 
         <div class="form-group">
-          <label for="task-title">Task Title *</label>
-          <input 
-            type="text" 
-            id="task-title" 
-            class="form-control" 
-            placeholder="e.g. Complete Calculus Assignment #4" 
-            required 
+          <label for="task-title">Title</label>
+          <input
+            type="text"
+            id="task-title"
+            class="form-control"
+            placeholder="e.g. Complete Calculus Assignment #4"
+            required
             maxlength="200"
           />
         </div>
 
         <div class="form-group">
-          <label for="task-description">Description / Notes</label>
-          <textarea 
-            id="task-description" 
-            class="form-control" 
-            rows="3" 
-            placeholder="e.g. Solve problems 12 through 28 on Chapter 5"
+          <label for="task-description">Notes (optional)</label>
+          <textarea
+            id="task-description"
+            class="form-control"
+            rows="3"
+            placeholder="Add details, page numbers, or submission links"
           ></textarea>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div class="form-group">
-            <label for="task-priority">Priority Level</label>
+        <div class="modal-grid-2">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="task-priority">Priority</label>
             <select id="task-priority" class="form-control">
-              <option value="Low">🌱 Low</option>
-              <option value="Medium" selected>⚡ Medium</option>
-              <option value="High">🔥 High</option>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
             </select>
           </div>
 
-          <div class="form-group">
-            <label for="task-due-date">Due Date</label>
-            <input 
-              type="date" 
-              id="task-due-date" 
-              class="form-control" 
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="task-due-date">Due date</label>
+            <input
+              type="date"
+              id="task-due-date"
+              class="form-control"
             />
           </div>
         </div>
 
         <div class="modal-actions">
           <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cancel</button>
-          <button type="submit" id="btn-save-task" class="btn btn-primary" style="width: auto;">Save Task</button>
+          <button type="submit" id="btn-save-task" class="btn btn-primary">Save task</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Delete Confirmation Modal -->
-  <div id="delete-modal" class="modal-backdrop">
-    <div class="modal-card" style="max-width: 440px;">
-      <div class="modal-header">
-        <h3 style="color: #f87171;">Delete Task</h3>
-        <button type="button" id="btn-close-delete-modal" class="btn-close-modal" aria-label="Close">&times;</button>
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header danger">
+        <h3 id="delete-modal-title">Delete task</h3>
+        <button type="button" id="btn-close-delete-modal" class="btn-close-modal" aria-label="Close modal">&times;</button>
       </div>
 
-      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">
-        Are you sure you want to delete this task? This action cannot be undone.
+      <p style="color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.55;">
+        Are you sure you want to delete this task? This cannot be undone.
       </p>
 
       <div class="modal-actions">
         <button type="button" id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
-        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete Task</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete task</button>
       </div>
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="js/api.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
